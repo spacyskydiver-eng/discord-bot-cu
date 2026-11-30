@@ -192,26 +192,55 @@
     const SHAFTS = [{ x: .13, w: .035, lean: .16, a: .55, ph: 0 }, { x: .2, w: .018, lean: .17, a: .4, ph: 2.1 },
                     { x: .7, w: .05, lean: .13, a: .45, ph: 4.2 }, { x: .86, w: .025, lean: .12, a: .5, ph: 1.3 }];
     const rnd = (a, b) => a + Math.random() * (b - a);
-    const motes = Array.from({ length: 90 }, () => ({ s: Math.floor(Math.random() * SHAFTS.length), u: Math.random(), v: Math.random(), du: rnd(-.002, .002), dv: rnd(.0004, .0016), r: rnd(.5, 1.6), tw: rnd(0, 6) }));
-    let fall = [], puffs = [];          // dust and grit shaken down, and the haze where it comes out
+    // particles drawn the way the game draws its own: square pixel sprites (eight sizes, a soft blob of 1 to 8 texels,
+    // lighter in the middle, a few texels missing at the edge), scaled up whole with no smoothing
+    function sprites(rgb, seed) {
+      let r = seed;
+      const ran = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+      return [1, 2, 3, 4, 5, 6, 7, 8].map(n => {
+        const c = document.createElement('canvas'); c.width = c.height = n;
+        const x = c.getContext('2d'), im = x.createImageData(n, n), m = (n - 1) / 2;
+        for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++) {
+          const d = n < 3 ? 0 : Math.hypot(xx - m, yy - m) / (n / 2);
+          if (d > 1.02 || (d > .86 && ran() < .25)) continue;              // the ragged round edge
+          const l = 1.08 - d * .42 - ran() * .14, i = (yy * n + xx) * 4;
+          im.data[i] = Math.min(255, rgb[0] * l); im.data[i + 1] = Math.min(255, rgb[1] * l); im.data[i + 2] = Math.min(255, rgb[2] * l);
+          im.data[i + 3] = 255;
+        }
+        x.putImageData(im, 0, 0);
+        return c;
+      });
+    }
+    const DUST = sprites([196, 186, 168], 7), GRIT = sprites([92, 82, 70], 11), MOTE = sprites([200, 212, 236], 3);
+    let P = 4;                                      // one texel on screen, from the window's height (about 4 px at 1080)
+    const texel = () => { P = Math.max(2, Math.round(H / 220)); };
+    texel(); addEventListener('resize', texel);
+    const motes = Array.from({ length: 70 }, () => ({ s: Math.floor(Math.random() * SHAFTS.length), u: Math.random(), v: Math.random(),
+      du: rnd(-.002, .002), dv: rnd(.0004, .0014), n: Math.random() < .7 ? 1 : 2, tw: rnd(0, 6) }));
+    let fall = [];                      // dust and grit shaken down
     let stir = 0;                       // how thick the shafts are with dust after a hit, 0..1
     function boom(k) {
       stir = Math.min(1, stir + .5 + k * .5);
       const seams = 2 + Math.floor(k * 4);
       for (let i = 0; i < seams; i++) {
-        const sx = Math.random(), n = Math.round(30 + k * 120);
+        const sx = Math.random(), n = Math.round(14 + k * 40);
         for (let j = 0; j < n; j++) {
-          const grit = Math.random() < .18;
-          const stream = Math.random() < .5;                  // half pours from the seam in a thin trickle
-          fall.push({ x: sx + (stream ? rnd(-.004, .004) : rnd(-.035, .035)), y: rnd(-.02, .02) - (stream ? rnd(0, .25) : 0),
-                      vx: rnd(-.008, .008), vy: grit ? rnd(.08, .2) : rnd(.02, .07),
-                      r: grit ? rnd(1.4, 2.8) : rnd(.8, 1.8), a: grit ? rnd(.6, .9) : rnd(.35, .7), grit, life: 1, decay: rnd(.18, .35) });
+          const kind = Math.random(), grit = kind < .22, cloud = !grit && kind < .4;
+          // cloud: big slow sprites where it comes out; powder: middling, drifting down and shrinking; grit: small, dropping
+          fall.push({ x: sx + (cloud ? rnd(-.03, .03) : rnd(-.012, .012)), y: cloud ? rnd(-.02, .03) : rnd(-.03, .01) - (grit ? 0 : rnd(0, .12)),
+                      vx: rnd(-.01, .01), vy: grit ? rnd(.06, .16) : cloud ? rnd(.003, .015) : rnd(.015, .05),
+                      n: grit ? 1 + Math.floor(Math.random() * 2) : cloud ? 6 + Math.floor(Math.random() * 3) : 3 + Math.floor(Math.random() * 4),
+                      a: grit ? rnd(.7, .95) : cloud ? rnd(.22, .4) : rnd(.5, .85), grit, cloud, life: 1,
+                      decay: cloud ? rnd(.35, .6) : rnd(.18, .32), spin: Math.random() < .5 });
         }
-        puffs.push({ x: sx, r: .04 + k * .05, life: 1 });
       }
-      if (fall.length > 1600) fall = fall.slice(-1600);
+      if (fall.length > 900) fall = fall.slice(-900);
       root.classList.remove('is-shaken'); void root.offsetWidth; root.classList.add('is-shaken');
     }
+    const sprite = (set, n, x, y, a) => {           // drawn on whole texels, so it stays crisp like the game's
+      const z = n * P; g.globalAlpha = Math.max(0, Math.min(1, a));
+      g.drawImage(set[n - 1], Math.round(x / P) * P - (z >> 1), Math.round(y / P) * P - (z >> 1), z, z);
+    };
     // the clock the hits are timed on: the sound's own while it plays, else the page's on the same schedule
     let t0 = performance.now() / 1000 - Math.random() * LOOPLEN, last = null, prev = performance.now();
     const clock = () => {
@@ -252,33 +281,29 @@
         }
         g.globalAlpha = 1;
       }
-      // motes adrift in the shafts, catching the light as they turn
+      // motes adrift in the shafts, catching the light as they turn: single texels and pairs
+      g.imageSmoothingEnabled = false;
       for (const p of motes) {
         p.u += p.du * dt * 6; p.v += p.dv * dt * 6 * (1 + stir * 2);
         if (p.v > 1 || p.u < 0 || p.u > 1) { p.v = 0; p.u = Math.random(); p.s = Math.floor(Math.random() * SHAFTS.length); }
         const s = SHAFTS[p.s], y = p.v * H, wid = s.w * W * (1 + 1.4 * p.v);
         const x = s.x * W + s.lean * y + (p.u - .5) * wid;
         const tw = .5 + .5 * Math.sin(T * 1.7 + p.tw);
-        g.fillStyle = `rgba(205,215,235,${(.22 + .5 * tw) * (1 - p.v) * (1 + stir)})`;
-        g.beginPath(); g.arc(x, y, p.r * (W / 1600 + .5), 0, 6.283); g.fill();
+        sprite(MOTE, p.n, x, y, (.25 + .55 * tw) * (1 - p.v) * (1 + stir));
       }
-      // the dust coming down: fine powder drifting, grit dropping straight
+      // the dust coming down: a cloud where it comes out, powder drifting and shrinking as it goes, grit dropping
       g.globalCompositeOperation = 'source-over';
-      puffs = puffs.filter(p => (p.life -= dt * .45) > 0);
-      for (const p of puffs) {
-        const R = p.r * W * (1.6 - p.life * .6), gr = g.createRadialGradient(p.x * W, 0, 0, p.x * W, 0, R);
-        gr.addColorStop(0, `rgba(160,150,135,${.28 * p.life})`); gr.addColorStop(1, 'rgba(160,150,135,0)');
-        g.fillStyle = gr; g.fillRect(p.x * W - R, 0, R * 2, R);
-      }
       const live = [];
       for (const p of fall) {
-        p.vy += (p.grit ? .9 : .12) * dt; p.vx *= .99;
-        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= p.decay * dt * (p.grit ? 1.5 : 1);
+        p.vy += (p.grit ? .9 : p.cloud ? .01 : .1) * dt; p.vx *= .99;
+        p.x += p.vx * dt + (p.grit ? 0 : Math.sin(T * 2 + p.n) * .0006); p.y += p.vy * dt;
+        p.life -= p.decay * dt * (p.grit ? 1.5 : 1);
         if (p.life <= 0 || p.y > 1.05) continue;
         live.push(p);
-        g.fillStyle = p.grit ? `rgba(95,85,72,${p.a * p.life})` : `rgba(205,195,178,${p.a * p.life})`;
-        g.fillRect(p.x * W, p.y * H, p.r * (W / 1600 + .4), p.r * (W / 1600 + .4) * (p.grit ? 1 : 1.6));
+        const n = p.grit ? p.n : Math.max(1, Math.ceil(p.n * (.35 + .65 * p.life)));   // shrinks through the sizes, as smoke does
+        sprite(p.grit ? GRIT : DUST, n, p.x * W, p.y * H, p.a * Math.min(1, p.life * 1.6));
       }
+      g.globalAlpha = 1;
       fall = live;
     }
     fx = { raf: requestAnimationFrame(frame) };
