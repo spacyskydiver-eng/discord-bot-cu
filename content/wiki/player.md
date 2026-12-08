@@ -1082,6 +1082,58 @@ Three to ten players can found a regiment with a name, a banner and a short tag 
 
 *Mock-up: the numbers are examples.*
 
+### 4.10 The December mode: healing, going down and loadouts (coming)
+
+> Coming with the December mode. These rules apply only there, in a live battle, to a soldier on one of the two sides. Everywhere else, healing and death work as in 4.4 and 1.2.4.
+
+#### 4.10.1 Healing on your own
+
+Stay out of harm for **6 seconds** and your health comes back by itself, **4 health a second** (a tenth of your 40), up to full. Any damage restarts the 6 seconds. Bandages and first aid kits still work as normal if you can't wait.
+
+#### 4.10.2 Going down
+
+A hit that would kill you leaves you **down** instead: on your back at 1 health, a hand pressed to the wound. While you're down:
+
+- you can't walk, jump, shoot, use items or open anything; you can look around, but only along your body
+- the edge of your screen pulses red with your heartbeat
+- you have **20 seconds** before you bleed out
+- **any** further hit finishes you
+- hold **Shift for 1.5 seconds** to give up and go straight to the deploy screen
+
+If you die while down, the kill goes to whoever put you down. When the battle ends, everyone who is down gets up.
+
+#### 4.10.3 Reviving a teammate
+
+Stand within 2 blocks of a downed soldier on your side and **hold Shift**. You kneel at their chest and treat them. After **5 seconds** they get up with **40 %** of their health. A **Medic** takes **2.5 seconds** and brings them back at **full** health.
+
+Let go for more than a moment, walk away or get hit, and the revive starts again from nothing. If two people are holding Shift, the one who started keeps it.
+
+#### 4.10.4 Dragging a teammate
+
+**Right-click** a downed soldier on your side to drag them by the shoulders. Your gun goes away, you walk slowly and can't sprint, and they slide along the ground behind you, leaving a trail of blood. In first person you see your own hands on their collar.
+
+**Dragging counts as reviving**: the revive goes on while you pull them into cover, at the same speed as kneeling (a Medic's 2.5 s, everyone else's 5 s). Right-click again to put them down where they are.
+
+#### 4.10.5 Your loadout
+
+Before you deploy, pick your class and, under it, a **primary**, a **secondary**, **two gadgets** and a **throwable**. Your picks are kept between deaths and between battles; a change takes effect the next time you respawn. A choice can be limited to a number of soldiers per side: when it's full, it's greyed out until someone switches.
+
+Everyone also carries a uniform (helmet, tunic, trousers, boots) and two small bandages. A "pistol" or "service rifle" is your own nation's.
+
+| Class | Primary | Secondary | Gadgets (pick 2) | Throwable |
+|---|---|---|---|---|
+| Rifleman | service rifle or shotgun | none or pistol | bandages, bayonet, trench shield, entrenching tool | 2 grenades |
+| Assault | SMG or shotgun | pistol or none | bundle charge, anti-tank mine, tank repair kit, trench club | 2 grenades |
+| Machine Gunner | machine gun | pistol or none | ammunition pouch, bandages, entrenching tool | 1 grenade |
+| Medic | pistol or service rifle | none | first aid kit, large bandages (4), small bandages (6) | 1 grenade |
+| Marksman | marksman rifle or service rifle | pistol or none | trench knife, bandages, anti-tank mine | 1 grenade |
+
+The gadget "bandages" is three extra small bandages.
+
+#### 4.10.6 The ammunition pouch
+
+The Machine Gunner's pouch keeps a squad firing. **Right-click a teammate** with it and they get a magazine's worth of rounds for the gun they're carrying. It has **6 uses**.
+
 ## Module 5: Screens, Website and Getting Help
 
 ### 5.1 Getting help from staff
