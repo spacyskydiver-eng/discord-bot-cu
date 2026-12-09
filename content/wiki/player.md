@@ -25,7 +25,7 @@ Up to about 500 of you are citizens of eight rival WW1 nations on a shared, pre-
 
 The event runs for two weeks. It's a sandbox: there's no official winner and no final score. What happens is up to the nations.
 
-The war runs on a timetable: six **war windows from 19:00 to 22:00 UK time**, on days 3, 5, 7, 10, 12 and 14 (19, 21, 23, 26, 28 and 30 December). Christmas Day (day 9) is a **truce**: no window, PvP off for the evening, and no man's land open to meet the other side. Nodes can only be captured inside a window, and only then are the borders between enemies open (section 3.2.2). PvP is on all the time, though: enemies who meet on neutral land or in a contested zone can fight whenever they like. Between windows there's plenty to do (section 3.5).
+It's held around the Easter holidays 2027; the exact dates and times are still to be announced. The war runs on a timetable: six three-hour **war windows** in the evening, on days 3, 5, 7, 10, 12 and 14. Nodes can only be captured inside a window, and only then are the borders between enemies open (section 3.2.2). PvP is on all the time, though: enemies who meet on neutral land or in a contested zone can fight whenever they like. Between windows there's plenty to do (section 3.5).
 
 The first war window is on **day 3**, the same day guns unlock. Nothing can be captured before then, and days 1 and 2 are melee and armour only.
 
@@ -380,7 +380,7 @@ Every nation marks every other nation as an **ally**, **neutral** or an **enemy*
 
 #### 3.2.2 War windows and closed borders
 
-War windows are **19:00 to 22:00 UK time on days 3, 5, 7, 10, 12 and 14** (19, 21, 23, 26, 28 and 30 December). 25 December is the Christmas Truce: no window, and PvP is off for the evening.
+War windows are **three hours in the evening on days 3, 5, 7, 10, 12 and 14**. The exact dates and times will be announced before the event (around the Easter holidays 2027).
 
 - **Capturing nodes** only happens inside a window (section 3.3).
 - **Borders between enemies are closed between windows.** You can't cross into an enemy's land, and they can't cross into yours. Only scouts can (3.4). When a window opens the borders open. When it closes, anyone still in enemy land is sent back to their own side.
@@ -1012,9 +1012,9 @@ Node sources follow 1914 geography and are a second resource on top of each node
 | <img class="wk-icon" src="/img/items/elite_plate.png" alt="" width="16" height="16"> Elite plate | Loot chests in contested zones only | — |
 | Iron, coal, oil, gold, farm | As now, from node resources | See section 4.6.3 |
 
-### 4.9 New for 17 December (coming)
+### 4.9 New for the event (coming)
 
-> Coming for 17 December. These are being built now: details may change, and this section will be updated as they land.
+> Coming for the event. These are being built now: details may change, and this section will be updated as they land.
 
 Ideas the team adopted for the event, so you know what's coming. None of it is in the tester pack.
 
@@ -1030,15 +1030,7 @@ When you die, a card tells you who killed you (their name, nation, rank and regi
 
 You get a few seconds of protection when you respawn at your capital or a respawn point, so nobody can camp it. Killing a soldier who's still in their starting kit earns no pay and no career XP, so farming new players gets you nothing.
 
-#### 4.9.3 The Christmas Truce
-
-There's no war window on 25 December. From 19:00 UK time PvP is off for the evening, and no man's land is open to meet the other side. A banner across the top of your screen marks it, and the Daily Front will cover it. The windows carry on on 26, 28 and 30 December (3.2.2).
-
-<img class="wk-shot" src="/img/wiki/m2/truce_notice.webp" width="960" height="540" loading="lazy" alt="The truce banner across the top of the screen, with fir boughs and candles">
-
-*Mock-up: the numbers are examples.*
-
-#### 4.9.4 The after-action report
+#### 4.9.3 The after-action report
 
 After each war window, a report shows every nation's nodes taken and lost and its kills, the window's finest soldiers, and the costliest node. It feeds the Daily Front and the site's [War Report](/war).
 
@@ -1046,7 +1038,7 @@ After each war window, a report shows every nation's nodes taken and lost and it
 
 *Mock-up: the numbers are examples.*
 
-#### 4.9.5 Dog tags and the memorial
+#### 4.9.4 Dog tags and the memorial
 
 Every death drops an identity tag, one design per army. Carry your own nation's fallen back to your capital's memorial and hand them in to carve their names there. There's no money for it: it's for remembrance. Enemy tags are trophies.
 
@@ -1054,15 +1046,15 @@ Every death drops an identity tag, one design per army. Carry your own nation's 
 
 *Mock-up: the numbers are examples.*
 
-#### 4.9.6 Medic pay
+#### 4.9.5 Medic pay
 
 Medics are paid for healing, but only for damage dealt by the enemy, and only up to an hourly cap, so patching up a friend you shot yourself earns nothing.
 
-#### 4.9.7 Joining late
+#### 4.9.6 Joining late
 
 Joining after day 4? You start at your nation's median rank minus one, up to Corporal, so you're not a lone Private among Lieutenants.
 
-#### 4.9.8 Gallantry medals
+#### 4.9.7 Gallantry medals
 
 Each week your Leader can award a few gallantry medals from a small allowance, for the soldiers who earned them. They show on your profile, your [service record](/soldier) and the ribbon bar on your uniform.
 
@@ -1070,11 +1062,11 @@ Each week your Leader can award a few gallantry medals from a small allowance, f
 
 *Mock-up: the numbers are examples.*
 
-#### 4.9.9 Rations and the field kitchen
+#### 4.9.8 Rations and the field kitchen
 
 Tea, bully beef, stew and the rum tot, one set per army. Each ration gives a short boost to how fast your stamina refills. A field kitchen cooks them, and cooking is a paid job.
 
-#### 4.9.10 Regiments
+#### 4.9.9 Regiments
 
 Three to ten players can found a regiment with a name, a banner and a short tag shown next to their names. Regiments get their own jobs, and their deeds make the Daily Front. A good way for a group of friends to belong inside a big nation.
 
@@ -1082,9 +1074,9 @@ Three to ten players can found a regiment with a name, a banner and a short tag 
 
 *Mock-up: the numbers are examples.*
 
-### 4.10 The December mode: healing, going down and loadouts (coming)
+### 4.10 Battle mode: healing, going down and loadouts (coming)
 
-> Coming with the December mode. These rules apply only there, in a live battle, to a soldier on one of the two sides. Everywhere else, healing and death work as in 4.4 and 1.2.4.
+> Coming with battle mode, the event's separate mode of two sides fighting over one map. These rules apply only there, in a live battle, to a soldier on one of the two sides. Everywhere else, healing and death work as in 4.4 and 1.2.4.
 
 #### 4.10.1 Healing on your own
 

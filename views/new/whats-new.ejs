@@ -1,4 +1,4 @@
-<%- include('partials/head', { publicBg: true, _url: '/whats-new', pageTitle: "What's new for 17 December", pageDescription: 'The Great War returns on 17 December with regiments, war windows and a Christmas truce, dog tags and memorials, daily orders and more.' }) %>
+<%- include('partials/head', { publicBg: true, _url: '/whats-new', pageTitle: "What's new for The Great War", pageDescription: 'The Great War returns around the Easter holidays 2027 with regiments, war windows, dog tags and memorials, daily orders and more.' }) %>
 <%- include('partials/header') %>
 <style>
 .wn-wrap { max-width: 820px; margin: 0 auto; padding-bottom: 80px; }
@@ -15,14 +15,13 @@
 </style>
 <main class="wrap"><div class="wn-wrap">
   <%- include('partials/home-link') %>
-  <div class="page-head"><div><h1 class="page-title">What's new for 17 December</h1><p class="page-sub">The Great War · two weeks, eight nations, one front</p></div></div>
+  <div class="page-head"><div><h1 class="page-title">What's new for The Great War</h1><p class="page-sub">Around the Easter holidays 2027 · two weeks, eight nations, one front</p></div></div>
   <% if (!isPublic) { %><div class="wn-draft">Draft: only the owner sees this page until it's made public (site setting whats_new_public). Check every line against the build before publishing.</div><% } %>
   <% if (locals.isOwner) { %><form method="POST" action="/whats-new/public" style="margin:0 0 18px"><input type="hidden" name="public" value="<%= isPublic ? 'off' : 'on' %>"><button type="submit" style="padding:9px 14px;border-radius:10px;border:0;background:<%= isPublic ? 'rgba(255,255,255,.12)' : '#5be38f' %>;color:<%= isPublic ? '#fff' : '#0c1a12' %>;font:800 14px 'Baloo 2',sans-serif;cursor:pointer"><%= isPublic ? 'Back to draft (owner only)' : 'Make this page public' %></button></form><% } %>
   <p class="wn-lead">After the tester event on 21 November, the war comes back bigger. Here is what's new, all of it built on custom-made mods for this event.</p>
 
   <section class="wn-sec"><h2>The war</h2><div class="wn-grid">
     <div class="wn-item"><h3>War windows</h3><p>Nodes can be taken only in the evening war windows, 19:00 to 22:00 UK time, on a fixed schedule. Outside them the borders are closed, so nobody loses land while asleep. <a href="/great-war-in-2-minutes">The schedule</a></p></div>
-    <div class="wn-item"><h3>The Christmas Truce</h3><p>On 25 December there is no war window: the guns fall silent along the whole front for the evening. Meet the other side in no man's land: kick a football about between two goals (the score goes in the Boxing Day paper), hand a soldier across the line your truce parcel and he keeps a keepsake with both your names, and listen for the carols drifting over the wire.</p></div>
     <div class="wn-item"><h3>Front-line weather</h3><p>Each war window has its own forecast, rain or light mist, printed in the Daily Front the day before.</p></div>
     <div class="wn-item"><h3>After-action reports</h3><p>When a window closes, the paper reports what happened: nodes taken and lost, the fallen, the finest soldiers. In game it's on the War Office's front page.</p></div>
     <div class="wn-item"><h3>Life after death</h3><p>Soldiers whose army can't bring them back (it has fallen, or lost its capital) can write for the Daily Front as war correspondents (their dispatches run once the war window they cover has closed), and call the front in the front-line wager: who holds each contested node when the window closes. <a href="/wager">The table</a></p></div>
@@ -50,7 +49,7 @@
     <div class="wn-item"><h3>Pay that holds up</h3><p>Land now pays its nation more, and service pay is a steadier $1 a minute up to $150 a day, so a nation's treasury can actually pay its soldiers through the war instead of running dry on the first night.</p></div>
     <div class="wn-item"><h3>Dugout life</h3><p>Ten new pieces for your dugout: a wire bed, a card game on an ammo box, a dartboard, a postcard wall, a hammock, a sock line, a tea box, a looted armchair, a boot scraper and a crate bookshelf.</p></div>
     <div class="wn-item"><h3>The market board</h3><p>See what every nation's stalls are selling, and for how much, on the website. <a href="/market">The market</a></p></div>
-    <div class="wn-item"><h3>Winter kit</h3><p>Greatcoats, balaclavas and gloves for every army, for the December cold.</p></div>
+    <div class="wn-item"><h3>Winter kit</h3><p>Greatcoats, balaclavas and gloves for every army.</p></div>
   </div></section>
 
   <section class="wn-sec"><h2>On the website</h2><div class="wn-grid">
@@ -60,6 +59,6 @@
     <div class="wn-item"><h3>New players</h3><p>A Field Service Pocket Book in game, and <a href="/first-hour">your first hour</a> and <a href="/pack-faq">the modpack FAQ</a> here.</p></div>
   </div></section>
 
-  <p class="wn-foot">Numbers may still change before 17 December. <a href="/wiki">The Field Manual</a> has the details.</p>
+  <p class="wn-foot">Numbers may still change before the event; exact dates and times are still to be announced. <a href="/wiki">The Field Manual</a> has the details.</p>
 </div></main>
 <%- include('partials/foot') %>

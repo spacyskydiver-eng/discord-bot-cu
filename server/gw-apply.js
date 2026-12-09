@@ -1,4 +1,4 @@
-// The Great War's player application (17 Dec). Closed until the owner opens it (site setting gw_apply_open). Private:
+// The Great War's player application (the event: around Easter 2027). Closed until the owner opens it (site setting gw_apply_open). Private:
 // it lives only in the database, and only staff see it, with counts by play style, time zone and hours so nations and
 // war windows can be planned around real players. One Minecraft account per person: an account already linked to, or
 // applied with by, another Discord account is refused, with the way to appeal.
@@ -18,8 +18,9 @@ const STYLES = [
 const HOURS = [['lt1', 'Under an hour a day'], ['1to2', '1 to 2 hours a day'], ['2to4', '2 to 4 hours a day'], ['4plus', 'More than 4 hours a day']];
 const TIMES = [['weekday_day', 'Weekday daytimes'], ['weekday_eve', 'Weekday evenings'], ['weekend_day', 'Weekend daytimes'], ['weekend_eve', 'Weekend evenings'], ['late', 'Late at night']];
 const KEY = 'gw_apply_open';
-// the event's first war window (19 Dec 2026, 19:00 UK = UTC in December): each applicant's local hour for it
-const FIRST_WINDOW = Date.UTC(2026, 11, 19, 19);
+// a reference evening for planning the windows: each applicant's local time at 19:00 UK in the Easter holidays (BST, UTC+1).
+// The event moved from December to around Easter 2027; its dates and window times are still to be announced.
+const FIRST_WINDOW = Date.UTC(2027, 2, 30, 18);
 
 class GwApplyError extends Error { constructor(message, field) { super(message); this.field = field; } }
 

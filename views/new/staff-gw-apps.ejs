@@ -17,7 +17,7 @@
 <% const bars = (list, total) => list.map(x => `<div class="sg-bar"><span>${x.label}</span><b>${x.n}</b><i style="width:${total ? Math.max(2, x.n / total * 100) : 0}%"></i></div>`).join(''); %>
 <main class="wrap"><div class="sg-wrap">
   <div class="page-head"><div><h1 class="page-title">Great War applications</h1>
-    <p class="page-sub">Players for 17 December. Applications are <b><%= open ? 'open' : 'closed' %></b>. Private to staff.</p></div></div>
+    <p class="page-sub">Players for the event (around Easter 2027). Applications are <b><%= open ? 'open' : 'closed' %></b>. Private to staff.</p></div></div>
   <% if (msg) { %><div class="sg-msg"><%= msg %></div><% } %>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
     <a class="sg-btn" href="/staff/great-war-applications.csv">Download CSV</a>

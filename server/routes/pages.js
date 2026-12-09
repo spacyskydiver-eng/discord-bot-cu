@@ -40,7 +40,7 @@ const VAULT_PATH = path.join(__dirname, '../vault/vault.json');
 // what a shared link to each of the app's own addresses shows (the rest are #/ routes, which a link preview can't see)
 const APP_META = {
   '/wiki': ['The Great War: Field Manual', 'The player handbook for The Great War: nations, war windows, capturing nodes, money, gear and tanks.'],
-  '/great-war-in-2-minutes': ['The Great War in 2 minutes', 'Everything you need to start playing The Great War, on one page: 8 nations, 174 nodes, six war windows and a Christmas Truce.'],
+  '/great-war-in-2-minutes': ['The Great War in 2 minutes', 'Everything you need to start playing The Great War, on one page: 8 nations, 174 nodes, six war windows.'],
   '/builders': ['Builders\' catalogue: The Great War', 'Every decor block and the eight national building styles in The Great War, with what each is for.'],
   '/leaders-handbook': ['The Leader\'s handbook: The Great War', 'How to run a nation in The Great War: seats, alliances, war windows, orders, the treasury, incidents and research.'],
   '/first-hour': ['Your first hour: The Great War', 'New to The Great War? From installing the pack to your first fight, in eleven short steps.', '/img/pack/cover.jpg'],
@@ -694,13 +694,13 @@ async function warPage(req, res, next, page) {
 router.get('/war', (req, res, next) => warPage(req, res, next, 'report'));
 router.get('/daily-front', (req, res, next) => warPage(req, res, next, 'front'));
 
-// the 17 Dec launch page: an owner-only draft until site setting launch_public is "on" (S22)
-const LAUNCH_DISCORD = `**THE GREAT WAR · from Thursday 17 December**
+// the launch page (the event: around Easter 2027): an owner-only draft until site setting launch_public is "on" (S22)
+const LAUNCH_DISCORD = `**THE GREAT WAR · around the Easter holidays 2027**
 
 Europe, 1914. Eight nations. 174 nodes. Up to 500 players. Two weeks of war, on custom-made mods.
 
 There's no official winner: the story is whatever the nations make of it.
-- **Fighters:** six war windows, 19:00 to 22:00 UK time, and a Christmas Truce on 25 Dec. Rifles, machine guns, tanks, ranks and medals.
+- **Fighters:** six evening war windows (dates and times to be announced). Rifles, machine guns, tanks, ranks and medals.
 - **Builders:** trenches and wire decide the next window, and your nation pays you to dig them.
 - **Role-players:** a Leader and eight seats, letters between nations, and the Daily Front newspaper.
 - **Traders:** mines, farms, oil, stalls and the factories that feed the war.
@@ -721,7 +721,7 @@ router.get('/the-great-war', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// S46: what's new for 17 December: a draft, owner-only until the site setting whats_new_public is 'on'
+// S46: what's new for the event: a draft, owner-only until the site setting whats_new_public is 'on'
 router.get('/whats-new', async (req, res, next) => {
   try {
     const isPublic = (await access.getSetting('whats_new_public')) === 'on';

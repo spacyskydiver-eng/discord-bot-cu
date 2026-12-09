@@ -33,7 +33,7 @@
   <% if (locals.notice) { %><p class="sr-none"><%= notice %></p><% } %>
   <% if (locals.like && like.length) { %><p class="sr-none">Did you mean: <%- like.slice(0, 8).map(p => `<a href="/soldier/${encodeURIComponent(p.name)}" style="color:#8fb8ff">${p.name.replace(/[<>&"]/g, '')}</a>`).join(', ') %></p><% } %>
   <% if (r) { %>
-    <% if (r.sample) { %><div class="sr-sample">The war hasn't started yet: this is a sample record, to show what the page will look like from 17 December.</div><% } %>
+    <% if (r.sample) { %><div class="sr-sample">The war hasn't started yet: this is a sample record, to show what the page will look like once the war starts.</div><% } %>
     <article class="sr-paper">
       <div class="sr-mast"><div><small>Service record · The Great War, 1914</small><h1><%= acc.name %></h1></div>
         <% if (r.flag) { %><img class="sr-flag" src="/img/flags/<%= r.flag %>.png" alt="The flag of <%= r.nationName %>"><% } %></div>

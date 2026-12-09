@@ -1,4 +1,4 @@
-<%- include('partials/head', { publicBg: true, pageTitle: 'Apply: The Great War', pageDescription: 'Apply to play The Great War, a two-week World War One event for up to 500 players, from 17 December.' }) %>
+<%- include('partials/head', { publicBg: true, pageTitle: 'Apply: The Great War', pageDescription: 'Apply to play The Great War, a two-week World War One event for up to 500 players, around the Easter holidays 2027.' }) %>
 <%- include('partials/header') %>
 <%# The Great War's player application (server/gw-apply.js). %>
 <style>
@@ -21,7 +21,7 @@
 </style>
 <main class="wrap"><div class="ga-wrap">
   <%- include('partials/home-link') %>
-  <div class="page-head"><div><h1 class="page-title">Apply</h1><p class="page-sub">The Great War · Europe, 1914 · from 17 December</p></div></div>
+  <div class="page-head"><div><h1 class="page-title">Apply</h1><p class="page-sub">The Great War · Europe, 1914 · around Easter 2027</p></div></div>
 <% if (!locals.user) { %>
   <div class="ga-box"><h2>Sign in to apply</h2><p>We use your Discord account so we can reach you about the event. It takes a minute.</p>
     <a class="ga-btn" href="/auth/discord?return=/apply">Sign in with Discord</a></div>
@@ -37,7 +37,7 @@
       <p class="ga-hint">One Minecraft account per person. Discord: <b><%= user.username %></b>. To verify it, join the official server with this Minecraft account, type <code>/link</code> and enter the code on <a href="/war-office">the War Office page</a>.</p></div>
     <div class="ga-field"><label for="tz">Your time zone</label>
       <select id="tz" name="timezone" required class="<%= field === 'timezone' ? 'ga-bad' : '' %>" data-value="<%= f.timezone || '' %>"><option value="">Pick your time zone</option></select>
-      <p class="ga-hint" id="tz-hint">War windows are 19:00 to 22:00 UK time.</p></div>
+      <p class="ga-hint" id="tz-hint">War window times are still to be announced: your time zone helps us set them.</p></div>
     <div class="ga-field"><span class="ga-q">On a typical day, how long will you play?</span><div class="ga-opts <%= field === 'hours' ? 'ga-bad' : '' %>">
       <% S.HOURS.forEach(([k, l]) => { %><label class="ga-opt"><input type="radio" name="hours" value="<%= k %>" <%= f.hours === k ? 'checked' : '' %>><span><%= l %></span></label><% }) %></div></div>
     <div class="ga-field"><span class="ga-q">When will you usually play? <span class="ga-hint">(tick any)</span></span><div class="ga-opts <%= field === 'times' ? 'ga-bad' : '' %>">
@@ -58,12 +58,7 @@
   const want = sel.dataset.value || mine;
   const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [mine]).filter(z => z.includes('/') || z === 'UTC');
   if (!zones.includes(want)) zones.unshift(want);
-  const win = Date.UTC(2026, 11, 19, 19);
-  const at = z => { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: z }).format(win); } catch (e) { return ''; } };
-  zones.forEach(z => { const o = document.createElement('option'); o.value = z; o.textContent = z.replace(/_/g, ' ') + (at(z) ? '  (windows start ' + at(z) + ')' : ''); if (z === want) o.selected = true; sel.appendChild(o); });
-  const hint = document.getElementById('tz-hint');
-  const say = () => { const t = at(sel.value); hint.textContent = sel.value ? 'War windows are 19:00 to 22:00 UK time: ' + t + ' where you are.' : 'War windows are 19:00 to 22:00 UK time.'; };
-  sel.addEventListener('change', say); say();
+  zones.forEach(z => { const o = document.createElement('option'); o.value = z; o.textContent = z.replace(/_/g, ' '); if (z === want) o.selected = true; sel.appendChild(o); });
 })();
 </script>
 <%- include('partials/foot') %>

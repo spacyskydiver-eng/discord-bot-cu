@@ -177,6 +177,8 @@ function accordion(items, opts = {}) {
 /* ---------------------------------------------------------------- CUE data helpers */
 const fmtDate = (iso, long) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short' });
 const daysTo = iso => Math.max(0, Math.ceil((Date.parse(iso + 'T00:00:00') - Date.now()) / 864e5));
+// an event's date for a list, or its rough time while the date is still to be announced
+const eventWhen = (e, long) => e.date ? fmtDate(e.date, long) : (e.when || 'Dates to be announced');
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function richText(s) {
   return esc(s || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/\n/g, '<br>');
@@ -201,8 +203,8 @@ function showHome(view) {
       <div class="nv-laser" aria-hidden="true"></div>
       <div class="nv-hero-copy"><h1>${greet}${name ? ', ' + esc(name) : ''}</h1></div>
       <div class="nv-today" id="nv-today">
-        ${next ? `<button class="nv-today-cell nv-today-wide" data-go="${esc(next.wiki && B.exists(next.wiki) ? next.wiki : 'events')}"><span class="nv-today-k">Next event</span><b class="nv-today-title">${esc(next.title)}</b><small>${esc(fmtDate(next.date, true))} · ${esc(next.setting)}</small></button>` : ''}
-        <button class="nv-today-cell" data-go="events"><span class="nv-today-k">Days to go</span><b>${next ? daysTo(next.date) : 0}</b><small>${next ? 'Up to ' + esc(next.players) + ' players' : 'Upcoming events'}</small></button>
+        ${next ? `<button class="nv-today-cell nv-today-wide" data-go="${esc(next.wiki && B.exists(next.wiki) ? next.wiki : 'events')}"><span class="nv-today-k">Next event</span><b class="nv-today-title">${esc(next.title)}</b><small>${esc(eventWhen(next, true))} · ${esc(next.setting)}</small></button>` : ''}
+        <button class="nv-today-cell" data-go="events"><span class="nv-today-k">${next && !next.date ? 'Dates' : 'Days to go'}</span><b>${next ? (next.date ? daysTo(next.date) : 'TBA') : 0}</b><small>${next ? 'Up to ' + esc(next.players) + ' players' : 'Upcoming events'}</small></button>
         <a class="nv-today-cell" href="/map" style="grid-column: 1 / -1; text-decoration: none"><span class="nv-today-k">Campaign map</span><b class="nv-today-title">Europe, August 1914</b><small>Every node, its nation and its neighbours</small></a>
         <a class="nv-today-cell" href="/great-war-in-2-minutes" style="grid-column: 1 / -1; text-decoration: none"><span class="nv-today-k">New here?</span><b class="nv-today-title">The Great War in 2 minutes</b><small>The whole event on one page</small></a>
         <a class="nv-today-cell" href="/pack" style="grid-column: 1 / -1; text-decoration: none"><span class="nv-today-k">Play</span><b class="nv-today-title">Get the modpack</b><small>Install it on Windows or Mac</small></a>
@@ -213,7 +215,7 @@ function showHome(view) {
       ${C.onThisDay ? `<p class="nv-otd"><b>On this day in 1914:</b> ${esc(C.onThisDay)}</p>` : ''}
       <div class="nv-live-grid">
         <div class="nv-ms-col nv-todo-col"><div class="nv-ms-colhead"><span class="nv-kicker">Upcoming events</span><button class="nv-ms-all" data-go="events">Open ${icon('chevron-right')}</button></div>
-          <div class="nv-ms-list">${events.length ? events.map(e => `<button class="nv-ms-item" data-go="${esc(e.wiki && B.exists(e.wiki) ? e.wiki : 'events')}"><span class="nv-ms-when">${esc(fmtDate(e.date))}</span><b>${esc(e.title)}</b><small>${esc(e.setting)} · up to ${esc(e.players)} players</small></button>`).join('') : '<div class="nv-empty">No events announced yet.</div>'}</div></div>
+          <div class="nv-ms-list">${events.length ? events.map(e => `<button class="nv-ms-item" data-go="${esc(e.wiki && B.exists(e.wiki) ? e.wiki : 'events')}"><span class="nv-ms-when">${esc(e.date ? fmtDate(e.date) : 'TBA')}</span><b>${esc(e.title)}</b><small>${esc(e.setting)} · up to ${esc(e.players)} players</small></button>`).join('') : '<div class="nv-empty">No events announced yet.</div>'}</div></div>
         <div class="nv-ms-col"><div class="nv-ms-colhead"><span class="nv-kicker">Applications</span><button class="nv-ms-all" data-go="applications">Open ${icon('chevron-right')}</button></div>
           <div class="nv-ms-list">${apps.length ? apps.map(a => `<button class="nv-ms-item" data-go="${esc(a.view || 'applications')}"><span class="nv-ms-when">Open</span><b>${esc(a.title)}</b><small>${esc(a.detail || '')}</small></button>`).join('') : `<div class="nv-empty">${next ? 'Applications for ' + esc(next.title) + ' open soon.' : 'No applications are open.'}</div>`}</div></div>
         <div class="nv-ms-col"><div class="nv-ms-colhead"><span class="nv-kicker">Event wiki</span><button class="nv-ms-all" data-go="wiki">Open ${icon('chevron-right')}</button></div>
@@ -279,9 +281,9 @@ B.registerView('events', {
       color: '#A78BFA', kicker: 'Events', title: 'Upcoming events', lede: '',
       body: `<section class="nv-sec">${events.length ? `<div class="nv-timeline">${events.map((e, i) => {
         const to = e.wiki && B.exists(e.wiki) ? `href="${esc(B.hashFor(e.wiki))}" data-go="${esc(e.wiki)}"` : '';
-        return card(plainNum(i + 1), esc(e.title), esc(fmtDate(e.date, true)) + ' · ' + esc(e.setting) + ' · up to ' + esc(e.players) + ' players', pill(daysTo(e.date) + ' days'), to)
+        return card(plainNum(i + 1), esc(e.title), esc(eventWhen(e, true)) + ' · ' + esc(e.setting) + ' · up to ' + esc(e.players) + ' players', pill(e.date ? daysTo(e.date) + ' days' : 'Dates TBA'), to)
           + (e.short ? card('·', esc(e.title) + ' in 2 minutes', 'Everything you need to start playing, on one page', pill('Read'), `href="/${esc(e.short)}" data-go="great-war-short"`) : '')
-          + (e.windows ? card('·', 'War windows calendar', `${e.windows.length} windows, 19:00 to 22:00 UK time, and the Christmas Truce, with a reminder before each`, pill('.ics'), 'href="/great-war/windows.ics" download') : '');
+          + (e.windows ? card('·', 'War windows calendar', `${e.windows.length} war windows, with a reminder before each`, pill('.ics'), 'href="/great-war/windows.ics" download') : '');
       }).join('')}</div>` : '<div class="nv-empty">No events announced yet.</div>'}</section>`,
     });
   },
@@ -310,9 +312,8 @@ function gw2Windows() {
   const ev = (CUE().events || []).find(e => e.windows && e.windows.length);
   if (!ev) return '';
   return sec('The war windows, in your time', `<div class="nv-timeline">${ev.windows.map(w => card('D' + w.day, timeTag(w.start, 'date'),
-      `${timeTag(w.start, 'clock')} to ${timeTag(w.end, 'clock')} <span data-uk="${w.start}" hidden></span>`, `<span class="nv-pill" data-rel="${w.start}" data-minutes="180"></span>`)
-      + (ev.truce && w.day === ev.truce.day - 2 ? card('✦', `${timeTag(ev.truce.start, 'date')}: the Christmas Truce`, 'No war window. PvP is off for the evening, and no man\'s land is open to meet the other side.', pill('Truce')) : '')).join('')}
-    ${card('+', 'Add them to your calendar', 'All six windows and the truce, with a reminder half an hour before each window. Times may still change before the event.', pill('.ics'), 'href="/great-war/windows.ics" download')}</div>`);
+      `${timeTag(w.start, 'clock')} to ${timeTag(w.end, 'clock')} <span data-uk="${w.start}" hidden></span>`, `<span class="nv-pill" data-rel="${w.start}" data-minutes="180"></span>`)).join('')}
+    ${card('+', 'Add them to your calendar', 'All six windows, with a reminder half an hour before each. Times may still change before the event.', pill('.ics'), 'href="/great-war/windows.ics" download')}</div>`);
 }
 const toWiki = id => `href="/wiki#${esc(id)}" data-go="wiki" data-heading="${esc(id)}"`;
 const wikiPill = id => pill('Wiki ' + id.replace(/-/g, '.'));
@@ -325,7 +326,7 @@ B.registerView('great-war-short', {
       lede: 'A two-week World War One event on custom-made mods. Here is everything you need to start playing. The full rules are in the wiki.',
       body: `<section class="nv-sec"><div class="gw2-facts">${G.facts.map(([b, k, id]) => `<a class="nv-today-cell" ${toWiki(id)}><b>${esc(b)}</b><span class="nv-today-k">${esc(k)}</span></a>`).join('')}</div></section>`
         + sec('Pick a side', `<div class="gw2-nations">${G.nations.map(([n, slug]) => `<a href="/nations/${slug}">${pill(n)}</a>`).join('')}</div>`)
-        + `<section class="nv-sec"><a class="gw2-window" ${toWiki('3-2-2')}><b>19:00–22:00</b><span><strong>Six war windows, UK time.</strong> Land only changes hands inside a window. The first opens on day 3, and Christmas Day is a truce.<small>Plan your evenings around these</small></span></a></section>`
+        + `<section class="nv-sec"><a class="gw2-window" ${toWiki('3-2-2')}><b>6 windows</b><span><strong>Six evening war windows.</strong> Land only changes hands inside a window. The first opens on day 3. The event is around the Easter holidays; exact dates and times are still to be announced.<small>Plan your evenings around these</small></span></a></section>`
         + gw2Windows()
         + sec('What to know', `<div class="nv-timeline">${G.orders.map(([h, p, id], i) => card(String(i + 1).padStart(2, '0'), esc(h), esc(p), wikiPill(id), toWiki(id))).join('')}</div>`)
         + `<section class="nv-sec"><p class="nv-lede">Follow the war from anywhere: the <a href="/war">War Report</a> and <a href="/daily-front">the Daily Front</a>.</p></section>`
@@ -347,7 +348,7 @@ const FIRST_HOUR = [
   ['Get your kit', 'Beside your capital\'s core are two counters: the <b>Supply Office</b> and the <b>Armory</b>. You get one free basic kit for your class; anything better is bought at the Armory.', '4-6-4'],
   ['Earn your first money', 'Three easy ways: take a job from <b>Orders</b> (it pays as soon as the game sees it done); hand in iron, coal, gold or food at the <b>Supply Office</b>; or simply play: you\'re paid a little for every active minute.', '4-6-8'],
   ['Find your people', 'Join the CUE <a href="https://discord.gg/tF5hWxaQQj" target="_blank" rel="noopener">Discord</a> and your nation\'s channels and voice. Armies win by moving together, and veterans are glad to show a new soldier the ropes.', null],
-  ['Know when the fighting is', 'Guns unlock on <b>day 3</b>, with the first <b>war window</b>: 19:00 to 22:00 UK time, six times over the two weeks, with a truce on Christmas Day. Land only changes hands then. In between: dig trenches, mine, farm and get ready.', '3-2-2'],
+  ['Know when the fighting is', 'Guns unlock on <b>day 3</b>, with the first <b>war window</b>: six evening windows over the two weeks (times to be announced). Land only changes hands then. In between: dig trenches, mine, farm and get ready.', '3-2-2'],
   ['Know who you can shoot', 'Enemies: any time. Someone from a nation you\'re not at war with: their nation can demand compensation, or you become Wanted. Your own side: your Leader decides. Allies: you can\'t hurt them.', '3-1-1'],
   ['When you die', 'You drop what you carry and respawn at your capital after about 2 minutes (5 during a window), watching a teammate meanwhile. If your capital has fallen, you wait until your nation takes it back. Logging out mid-fight counts as a death.', '1-2-4'],
 ];
@@ -377,7 +378,7 @@ const HANDBOOK = [
     <li><b>Enemies:</b> either side can mark the other on its own. The war starts at the <b>first war window at least 24 hours away</b>, so they always get a day's warning, and so do you. Until then a kill between you is an incident, not war.</li>
     <li><b>Peace:</b> both sides set each other back to neutral. Until both do, the war goes on.</li></ul>
     <p>It's all on the Nations ribbon in the Cabinet (key I). Marking an ally as an enemy ends the alliance at once, but the war still waits for that window.</p>`],
-  ['Planning for a war window', '3-3', `<p>Windows are 19:00 to 22:00 UK time on six evenings (19, 21, 23, 26, 28 and 30 December; Christmas Day is a truce). Only inside one can nodes change hands, and only nodes that border your land. Before each one:</p>
+  ['Planning for a war window', '3-3', `<p>Windows are three hours on six evenings (days 3, 5, 7, 10, 12 and 14; exact dates and times to be announced). Only inside one can nodes change hands, and only nodes that border your land. Before each one:</p>
     <ul><li>Pick the nodes you'll attack and the ones you must hold. Capitals take about twice as long to capture.</li>
     <li>Post <b>rallies</b>: a map marker, a time and one line ("Defend Calais, 19:00").</li>
     <li>Post <b>Fortify</b> jobs on the nodes you expect to be hit: trenches, wire and sandbags decide windows.</li>
@@ -400,7 +401,7 @@ const HANDBOOK = [
     <li>Research unlocks better gear, new production, extra respawn points (you choose where) and your nation's tank.</li>
     <li>Production orders turn the nation store and money into Armory stock over real time: queue ammo and first aid kits before a window.</li>
     <li>Tanks are ordered from the Motor Pool (War Minister): at most two heavy tanks, or three FTs.</li></ul>`],
-  ['Regiments', null, `<p>Regiments (3 to 10 players with a name, banner and tag, their own jobs and Daily Front mentions) are coming for 17 December. When they arrive, they're the easiest way to give small groups a job of their own without you running each one.</p>`],
+  ['Regiments', null, `<p>Regiments (3 to 10 players with a name, banner and tag, their own jobs and Daily Front mentions) are coming for the event. When they arrive, they're the easiest way to give small groups a job of their own without you running each one.</p>`],
   ['Look after yourself', null, `<p>Two weeks is long. Hand day-to-day jobs to your seats, write your plan in a letter to your cabinet so they can act without you, and take evenings off: the Regent rule exists so the nation keeps going while you sleep.</p>`],
 ];
 const FIRST_EVENING = ['Fill your 8 seats, most trusted first (it\'s your succession order).', 'Set tax (10% is a fine start) and check your Supply Office and Armory prices.', 'Open your first research node.', 'Post a Fortify job on your border nodes and a donation job for research.', 'Talk to your neighbours: who\'s an ally, who\'s a threat. Remember the 24-hour rule.', 'Post a rally for the first war window, day 3 at 19:00 UK time.', 'Write one Daily Front article: tell the world who you are.'];
@@ -453,7 +454,7 @@ const qa = list => `<div class="pk-qa">${list.map(([q, a]) => `<details><summary
 const leaving = path => () => { if (location.pathname === path) history.replaceState(null, '', '/' + location.hash); };
 const faqLink = `<a href="/pack-faq" data-go="pack-faq">the pack FAQ</a>`;
 // while the mod lock only logs (the tester event) it says so; once it refuses, it says that
-const lockNote = () => (CUE().pack || {}).lockEnforced ? 'The server checks and sends you back with a message naming what to remove.' : 'At the tester event the server only notes it; from 17 December it sends you back.';
+const lockNote = () => (CUE().pack || {}).lockEnforced ? 'The server checks and sends you back with a message naming what to remove.' : 'At the tester event the server only notes it; at the event it sends you back.';
 // where players go on the CUE Discord: the bugs forum, and a ticket for anything else (account, whitelist, help)
 const DISCORD_CH = id => `https://discord.com/channels/1449004906068312189/${id}`;
 const bugsLink = `<a href="${DISCORD_CH('1523333765970133163')}" target="_blank" rel="noopener">#bugs-and-improvements</a>`;

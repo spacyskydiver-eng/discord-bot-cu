@@ -1,6 +1,6 @@
-<%- include('partials/head', { publicBg: true, pageTitle: 'The Great War', pageDescription: 'Europe, 1914. Eight nations, 174 nodes, up to 500 players and two weeks of war, from 17 December. Pick your side.' }) %>
+<%- include('partials/head', { publicBg: true, pageTitle: 'The Great War', pageDescription: 'Europe, 1914. Eight nations, 174 nodes, up to 500 players and two weeks of war, around the Easter holidays 2027. Pick your side.' }) %>
 <%- include('partials/header') %>
-<%# The 17 Dec launch page. Owner-only draft until site setting launch_public = on (S22). %>
+<%# The launch page (the event: around Easter 2027). Owner-only draft until site setting launch_public = on (S22). %>
 <style>
 .ln-wrap { max-width: 1040px; margin: 0 auto; padding-bottom: 90px; }
 .ln-draft { margin: 0 0 18px; padding: 10px 14px; border-radius: 10px; border: 1px dashed rgba(251,191,36,.55); background: rgba(251,191,36,.08); color: #f4e3b5; font: 700 14px 'Baloo 2', sans-serif; }
@@ -48,10 +48,10 @@
   <% if (!isPublic) { %><div class="ln-draft">Draft: only you can see this page. It goes public when the head says (site setting <code>launch_public</code>).</div><% } %>
   <div class="ln-hero"><img src="/img/pack/cover.webp" width="1280" height="720" alt="A Mark V tank in a wheat field at sunset, under the title The Great War">
     <div class="ln-over"><h1>Europe, 1914. Pick your side.</h1>
-      <p>The Great War: two weeks of war across a hand-built map of Europe, for up to 500 players in eight nations, on custom-made mods. From 17 December.</p></div></div>
+      <p>The Great War: two weeks of war across a hand-built map of Europe, for up to 500 players in eight nations, on custom-made mods. Around the Easter holidays 2027.</p></div></div>
   <div class="ln-cta"><a class="ln-btn go" href="/apply">Apply to play</a><a class="ln-btn" href="/great-war-in-2-minutes">The war in 2 minutes</a><a class="ln-btn" href="/map">See the map</a><a class="ln-btn" href="/pack">Get the modpack</a></div>
   <div class="ln-facts">
-    <div class="ln-fact"><b>17 Dec</b><span>Two weeks of war</span></div>
+    <div class="ln-fact"><b>Easter 2027</b><span>Two weeks of war</span></div>
     <div class="ln-fact"><b>8</b><span>Nations of 1914</span></div>
     <div class="ln-fact"><b>174</b><span>Nodes to fight over</span></div>
     <div class="ln-fact"><b>500</b><span>Players, up to</span></div>
@@ -83,12 +83,12 @@
   <div class="ln-flags"><% nations.forEach(n => { %><a href="/nations/<%= n.slug %>"><img src="/img/flags/<%= n.flag %>.png" alt=""><%= n.name.replace(/^The /, '') %></a><% }) %></div>
 
   <h2 class="ln-h2">War windows, in your time</h2>
-  <p class="ln-sub">19:00 to 22:00 UK time, six times over the two weeks. Christmas Day is a truce: no fighting that evening. <a href="/great-war/windows.ics" style="color:#74c0fc">Add them to your calendar</a>.</p>
+  <p class="ln-sub">Six evening windows over the two weeks.<% if (windows.length) { %> <a href="/great-war/windows.ics" style="color:#74c0fc">Add them to your calendar</a>.<% } else { %> Dates and times are still to be announced.<% } %></p>
   <div class="ln-win"><% windows.forEach(w => { %><div><time data-ts="<%= w.start %>"><%= new Date(w.start * 1000).toUTCString().slice(0, 11) %></time><small><span data-clock="<%= w.start %>">19:00 UK</span></small></div><% }) %></div>
 
   <h2 class="ln-h2">Questions</h2>
   <div class="ln-faq">
-    <details><summary>When is it?</summary><p>From Thursday 17 December 2026, for two weeks. Land changes hands only in the war windows above; between them there's building, trading, scouting and the fight in the contested zones.</p></details>
+    <details><summary>When is it?</summary><p>Around the Easter holidays 2027, for two weeks. Exact dates and times are still to be announced. Land changes hands only in the war windows above; between them there's building, trading, scouting and the fight in the contested zones.</p></details>
     <details><summary>How do I join?</summary><p><a href="/apply">Apply on the site</a> with your Discord account and your Minecraft Java name. We'll be in touch on Discord before the start.</p></details>
     <details><summary>What do I need?</summary><p>Minecraft Java Edition and our free modpack: <a href="/pack">get the modpack</a> (Windows and Mac, about 10 minutes to install). Bedrock, console and phone versions can't join. More in the <a href="/pack-faq">pack FAQ</a>.</p></details>
     <details><summary>I've never played modded Minecraft.</summary><p>Good: you're who we built <a href="/first-hour">your first hour</a> for. Pick a class, take a job, and stick with your nation's people.</p></details>

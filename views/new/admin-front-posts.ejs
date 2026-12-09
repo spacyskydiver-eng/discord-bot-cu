@@ -15,7 +15,7 @@
   <div class="page-head"><div><h1 class="page-title">The Daily Front on Discord</h1><p class="page-sub">Each morning's edition (from 08:00 UK time), after-action reports and breaking news, posted by the bot. Now: <b><%= mode %></b>.</p></div></div>
   <% if (msg) { %><div class="fp-msg"><%= msg %></div><% } %>
   <div class="fp-box"><h2>How it works</h2><ul>
-    <li>Every 5 minutes it reads the war feed and posts what's new to one channel: each Daily Front edition, each war window's after-action report, and breaking news (a capital lost or retaken, a nation wiped, the Christmas Truce). Each is posted once, at most 5 a run.</li>
+    <li>Every 5 minutes it reads the war feed and posts what's new to one channel: each Daily Front edition, each war window's after-action report, and breaking news (a capital lost or retaken, a nation wiped). Each is posted once, at most 5 a run.</li>
     <li><b>Dry</b> records what it would post without posting. <b>On</b> refuses to post while the war feed is still sample data.</li></ul>
     <form method="POST" action="/admin/front-posts" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <% ['off', 'dry', 'on'].forEach(m => { %><button class="fp-btn <%= mode === m ? 'on' : '' %>" name="mode" value="<%= m %>"><%= m === 'off' ? 'Off' : m === 'dry' ? 'Dry run' : 'On' %></button><% }) %>

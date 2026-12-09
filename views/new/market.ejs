@@ -19,7 +19,7 @@
 <main class="wrap"><div class="mk-wrap">
   <%- include('partials/home-link') %>
   <div class="page-head"><div><h1 class="page-title">The market</h1><p class="page-sub">Every open stall, by nation · <%= lots %> goods for sale</p></div></div>
-  <% if (sample) { %><div class="mk-sample">The war hasn't started yet: these are sample stalls, to show what the board will look like from 17 December.</div><% } %>
+  <% if (sample) { %><div class="mk-sample">The war hasn't started yet: these are sample stalls, to show what the board will look like once the war starts.</div><% } %>
   <p class="mk-none" style="margin:0 0 12px">Stalls sell only in their owner's own land. Walk to the node to buy; prices are in the game's dollars.</p>
   <input class="mk-search" type="search" placeholder="Find goods or a seller" aria-label="Find goods or a seller" oninput="mkFilter(this.value)">
   <% if (!nations.length) { %><p class="mk-none">No stall is open right now.</p><% } %>

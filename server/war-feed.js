@@ -37,6 +37,7 @@ async function sample() {
   const m = JSON.parse(await campaignMap.loadPublic());
   const owner = Object.fromEntries(m.territories.map(t => [t.id, t.owner]));
   const name = Object.fromEntries(m.territories.map(t => [t.id, t.name]));
+  // the sample's clock: any date will do (the sample paper shows only its day numbers; the real dates are still to be announced)
   const start = Date.UTC(2026, 11, 17), now = start + 3 * DAY + 15 * H, win = d => start + (d - 1) * DAY + 19 * H;
   const wars = [['de', 'fr'], ['de', 'ru'], ['ah', 'ru'], ['gb', 'ot']];
   const links = [...(m.connections || []), ...(m.borders || [])];

@@ -22,7 +22,7 @@
   <%- include('partials/home-link') %>
   <% if (locals.notice) { %><p class="nc-none"><%= notice %></p><% } %>
   <% if (c) { %>
-    <% if (c.sample) { %><div class="nc-sample">The war hasn't started yet: this is a sample card, to show what each soldier gets after a war window from 17 December.</div><% } %>
+    <% if (c.sample) { %><div class="nc-sample">The war hasn't started yet: this is a sample card, to show what each soldier gets after a war window once the war starts.</div><% } %>
     <article class="nc-card">
       <div class="nc-mast"><div><small>The Great War · window <%= c.window %><%= c.from ? ' · ' + new Date(c.from).toUTCString().slice(5, 16) : '' %></small>
         <h1><%= q %><%= c.regiment ? ' [' + c.regiment + ']' : '' %></h1>
